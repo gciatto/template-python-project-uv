@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
       - name: Set up uv
         id: setup_0
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
@@ -111,7 +111,7 @@ jobs:
           persist-credentials: false
       - name: Set up uv
         id: setup_0
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
@@ -283,7 +283,7 @@ jobs:
           persist-credentials: false
       - name: Set up uv
         id: setup_0
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
@@ -478,7 +478,7 @@ jobs:
           persist-credentials: false
       - name: Set up uv
         id: setup_0
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
           cache-dependency-glob: uv.lock
@@ -690,7 +690,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # semantic-release reads the whole history and its tags
       - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false # validation jobs write the caches; no credentials beside them
       - name: Sync locked Python environment
