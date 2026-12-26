@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/pslab-foundry/gha-gen/master/schemas/config.schema.json
+# CI/CD pipeline. After editing this file: npm ci && npx gha-gen generate
+schemaVersion: 1
+name: CI/CD
+profile: python-uv
+options:
+  os: [ubuntu-latest, windows-latest, macos-latest]
+  # Every minor version allowed by requires-python in pyproject.toml, oldest first (it runs the
+  # static checks, and coverage on Ubuntu). 3.10 is listed apart: past its end of life, sets skip it.
+  versions: ['3.10', '>=3.11']
+changes:
+  ignore: [.gitignore, CHANGELOG.md, LICENSE, README.md, renovate.json]
+# Versioning, publication (TestPyPI or PyPI) and GitHub release: see release.config.mjs
+release:
+  provider: semantic-release
+  toolchain: uv
+  nodeVersion: '26.15' # as `engines` in package.json
+  manual: true # also from "Run workflow", on main/master
+  secrets:
+    GITHUB_TOKEN: RELEASE_TOKEN
+    PYPI_TOKEN: PYPI_TOKEN
+    TEST_PYPI_TOKEN: TEST_PYPI_TOKEN
+# renovate.json is maintained by hand
+renovate: false

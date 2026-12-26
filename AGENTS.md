@@ -15,9 +15,9 @@ main_package/     the package, at the repo root (renamed by rename-template.sh)
 tests/            pytest unit tests
 scripts/          githooks.py: installs/removes local Git hooks (poe install-hooks)
 .github/workflows/
-  check.yml       static-checks + coverage, then tests on ubuntu/windows/macos x Python 3.10-3.13,
-                  then deploy.yml
-  deploy.yml      semantic-release (dry run off main/master and on the initial commit)
+  ci.yml          generated from gha.config.yaml, with .github/scripts/ and .github/gha-gen.lock.yaml:
+                  Build (static-checks), then Test on ubuntu/windows/macos x every Python >= 3.10
+                  (coverage on ubuntu + the oldest), Gate, then Release (main/master only)
   init.yml        one-shot: renames the template in repos created from it, then disables itself
 ```
 
@@ -26,9 +26,10 @@ scripts/          githooks.py: installs/removes local Git hooks (poe install-hoo
 ```bash
 uv sync                               # env + dev tools
 uv run poe test                       # pytest
-uv run poe static-checks              # compileall, ruff format --check, ruff check, mypy
+uv run poe static-checks              # ruff format --check, ruff check, mypy, compileall
 uv run poe static-fixes               # ruff --fix + ruff format
 uv run poe coverage && uv run poe coverage-report
+npm ci && npx gha-gen generate        # regenerate CI after editing gha.config.yaml (Node >= 22)
 uv run poe install-hooks [HOOK...]    # local hooks in .git/hooks (default: all)
 uv run poe uninstall-hooks [HOOK...]  # removes only hooks it installed
 ```
@@ -46,8 +47,9 @@ one tagged line each. Foreign hooks are never overwritten. `--no-verify` skips t
   patch, `!` = major; `chore`/`docs`/`style`/`test`/`ci` don't release).
 - No AI-assistant signatures in commit messages or PR descriptions.
 - `static-checks` and tests must pass before committing.
+- Never edit `ci.yml` by hand: edit `gha.config.yaml`, regenerate, and commit both.
 - Ruff: line length 100, target py310. Code must run on Python 3.10 (the lowest version in
-  the CI matrix and `requires-python`; keep the three in sync).
+  `gha.config.yaml` and `requires-python`; keep the three in sync).
 - Manage dependencies with `uv add` / `uv add --dev`, never by hand-editing `uv.lock`.
 - Tests must not hit the network.
 - Long strings (LLM prompts, templates, messages), configuration, icons and other assets go in
@@ -61,7 +63,7 @@ one tagged line each. Foreign hooks are never overwritten. `--no-verify` skips t
 ## Releases
 
 Conventional Commits drive semantic-release (`release.config.mjs`), which runs
-`uv version <next> && uv build && uv publish` (to TestPyPI while the repo name contains
-`template`) in its prepare step, before the release commit and tag: a failed upload leaves
-neither. `pyproject.toml` is the only version source; never bump it by hand.
+`uv version <next> && uv build && uv publish` (to TestPyPI in the
+template and in forks, to PyPI elsewhere, unless `publishTo` says otherwise) in its prepare step, before the release commit and tag: a failed upload leaves
+neither. The initial commit is only a dry run. `pyproject.toml` is the only version source; never bump it by hand.
 `CHANGELOG.md` is generated.

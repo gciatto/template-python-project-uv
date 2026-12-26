@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "@pslab-foundry/gha-gen": "2.8.0",
     "semantic-release-preconfigured-conventional-commits": "1.1.167"
   },
   "engines": {

@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Giovanni Ciatto", email = "giovanni.ciatto@unibo.it" }
 ]
-requires-python = ">=3.10" # Update workflows/check.yml if you change this
+requires-python = ">=3.10" # Update `versions` in gha.config.yaml if you change this
 dependencies = []
 
 [project.scripts]
@@ -29,6 +29,11 @@ dev = [
     "ruff>=0.15.12",
 ]
 
+# Tasks run in the environment of the enclosing `uv run`: by default Poe would start another `uv run`,
+# which ignores `--python` and goes back to .python-version
+[tool.poe.executor]
+type = "simple"
+
 [tool.poe.tasks]
 test = "pytest"
 coverage = "coverage run -m pytest"
@@ -41,10 +46,10 @@ format-check = "ruff format --check"
 mypy = "mypy main_package tests scripts"
 compile = "python -m compileall -q main_package tests scripts"
 static-checks = [
-    "compile",
     "format-check",
     "ruff-check",
     "mypy",
+    "compile",
 ]
 static-fixes = [
     "ruff-fix",
